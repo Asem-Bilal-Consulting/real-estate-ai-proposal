@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The AI-First Real Estate Operation — AB Consulting</title>
+<style>
+  :root {
+    --ink: #111418;
+    --body: #2a2f36;
+    --muted: #6b7280;
+    --rule: #e5e7eb;
+    --accent: #0f3a5f;
+    --accent-soft: #f3f6f9;
+    --paper: #ffffff;
+    --highlight: #fff8e1;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #f5f5f4;
+    color: var(--body);
+    font-family: "Charter", "Iowan Old Style", "Georgia", "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 48px auto;
+    background: var(--paper);
+    padding: 72px 80px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.04);
+    border-radius: 2px;
+  }
+
+  /* Cover */
+  .cover {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 36px;
+    margin-bottom: 40px;
+  }
+
+  .cover .firm {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 24px 0;
+  }
+
+  h1 {
+    font-family: "Charter", "Iowan Old Style", "Georgia", serif;
+    font-size: 44px;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    font-weight: 700;
+    margin: 0 0 14px 0;
+  }
+
+  .subtitle {
+    font-family: "Charter", "Iowan Old Style", "Georgia", serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.4;
+    margin: 0 0 36px 0;
+    font-weight: 400;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 24px;
+    row-gap: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: var(--body);
+  }
+
+  .meta .label {
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 11px;
+    align-self: center;
+  }
+
+  .meta .value { color: var(--ink); }
+
+  .validity {
+    margin-top: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Section headings */
+  h2 {
+    font-family: "Charter", "Iowan Old Style", "Georgia", serif;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--ink);
+    font-weight: 700;
+    margin: 56px 0 18px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-family: "Charter", "Iowan Old Style", "Georgia", serif;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--ink);
+    font-weight: 700;
+    margin: 36px 0 8px 0;
+  }
+
+  h4 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin: 18px 0 6px 0;
+  }
+
+  p {
+    margin: 0 0 16px 0;
+  }
+
+  ul, ol {
+    margin: 0 0 16px 0;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  strong { color: var(--ink); }
+
+  em { color: var(--body); }
+
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Pricing tiers */
+  .tier {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin: 18px 0;
+    background: #fcfcfb;
+  }
+
+  .tier.featured {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    position: relative;
+  }
+
+  .tier.featured::before {
+    content: "MOST COMMON";
+    position: absolute;
+    top: -10px;
+    right: 24px;
+    background: var(--accent);
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  .tier-name {
+    font-family: "Charter", "Iowan Old Style", "Georgia", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 4px 0;
+  }
+
+  .tier-price {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .tier-best {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px 0;
+    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  tbody tr:nth-child(even) { background: #fafafa; }
+
+  /* Capability blocks */
+  .capability {
+    margin: 28px 0 32px 0;
+    padding-left: 18px;
+    border-left: 3px solid var(--accent-soft);
+  }
+
+  .capability h3 {
+    margin-top: 0;
+  }
+
+  /* FAQ */
+  .faq-item {
+    margin-bottom: 22px;
+  }
+
+  .faq-q {
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 4px 0;
+  }
+
+  .faq-a {
+    margin: 0;
+    color: var(--body);
+  }
+
+  /* Risk blocks */
+  .risk {
+    background: #fafaf9;
+    border-left: 3px solid #d97706;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .risk-label {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #d97706;
+    margin-bottom: 4px;
+  }
+
+  .risk-mitigation .risk-label { color: #059669; }
+  .risk-mitigation { border-left-color: #059669; }
+
+  /* Closing */
+  .next-steps-list {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .next-steps-list li {
+    counter-increment: step;
+    padding: 12px 0 12px 56px;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .next-steps-list li:last-child { border-bottom: none; }
+
+  .next-steps-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact {
+    margin-top: 56px;
+    padding: 28px 32px;
+    background: var(--accent-soft);
+    border-radius: 6px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .contact h3 {
+    margin-top: 0;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 20px;
+    row-gap: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .contact-grid .label {
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 11px;
+    align-self: center;
+  }
+
+  .footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+  }
+
+  .placeholder {
+    background: var(--highlight);
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.92em;
+    color: #6b4f00;
+    border: 1px dashed #d4a017;
+  }
+
+  /* Print styles — for "Save as PDF" */
+  @media print {
+    body { background: white; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      max-width: 100%;
+      padding: 0.6in 0.8in;
+    }
+    h2 { page-break-after: avoid; }
+    h3 { page-break-after: avoid; }
+    .tier, .risk, .capability, table, .contact {
+      page-break-inside: avoid;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 32px 24px; margin: 0; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+    .meta { grid-template-columns: 1fr; row-gap: 4px; }
+    .meta .label { margin-top: 8px; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- COVER -->
+  <header class="cover">
+    <p class="firm">AB Consulting</p>
+    <h1>The AI-First Real Estate Operation</h1>
+    <p class="subtitle">A proposal to replace overhead with autonomous agents — and keep the profit.</p>
+
+    <div class="meta">
+      <div class="label">Prepared for</div><div class="value"><span class="placeholder">[CLIENT COMPANY NAME]</span></div>
+      <div class="label">Attention</div><div class="value"><span class="placeholder">[PRIMARY CONTACT]</span></div>
+      <div class="label">Prepared by</div><div class="value">AB Consulting</div>
+      <div class="label">Date</div><div class="value"><span class="placeholder">[PROPOSAL DATE]</span></div>
+    </div>
+
+    <p class="validity">This proposal is valid for 30 days from the date above.</p>
+  </header>
+
+  <!-- EXEC SUMMARY -->
+  <section>
+    <h2>Executive Summary</h2>
+    <p>Most real estate operations — wholesalers, flippers, acquisition shops, and agencies — share the same trap. Revenue grows, so the team grows. The team grows, so the office grows. The office grows, so the management layer grows. By the time the dust settles, the business is netting 15–25% of revenue and the owner has built a job, not a sellable asset.</p>
+    <p>AB Consulting installs an AI-first operating system inside your real estate company. We replace the operational, marketing, admin, and analytical functions with autonomous agents and agentic workflows — and keep the only role that genuinely needs a heartbeat: <strong>sales</strong>.</p>
+    <p>Our typical client transitions from a team of 8–12 to a team of 3 salespeople plus a fully agentic back-office. The result is a leaner P&amp;L, a higher net margin, and — for the first time — a business that could actually be sold.</p>
+    <p>This document outlines what we automate, what stays human, the 90-day build, the ongoing optimization, the monthly investment, and the expected return.</p>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section>
+    <h2>The Margin Problem in Real Estate</h2>
+    <p>Walk into ten real estate operations and you'll see roughly the same org chart:</p>
+    <ul>
+      <li>1–2 acquisitions reps</li>
+      <li>1–2 dispositions reps</li>
+      <li>1 transaction coordinator</li>
+      <li>1 marketing manager</li>
+      <li>1–2 ad buyers (or an outsourced agency on retainer)</li>
+      <li>1 SEO/content person (or another agency)</li>
+      <li>1 bookkeeper</li>
+      <li>1 admin / office manager</li>
+      <li>1 ops / KPI / data person</li>
+      <li>1 underwriter or analyst</li>
+    </ul>
+    <p>That's 10–12 humans, $50–80k each fully loaded, plus an office, plus software, plus management overhead. On $4M of annual revenue, the company nets $600k–$900k. The owner is the bottleneck on every decision and can't take three weeks off without revenue dipping.</p>
+    <p>This model made sense in 2015. It does not make sense now.</p>
+    <p>The functions above — every one of them except the human-to-human sales conversation — can be done faster, cheaper, more consistently, and around the clock by AI agents and agentic workflows. We've watched real estate operations cut their headcount by 70%, hold revenue flat or grow it, and triple their net margin in under a year.</p>
+    <p>The thesis of this proposal is simple: <strong>the only role in a modern real estate operation that genuinely requires a human is the sales conversation.</strong> Everything else is a workflow problem.</p>
+  </section>
+
+  <!-- APPROACH -->
+  <section>
+    <h2>Our Approach: AI-First Operations</h2>
+    <p>We don't sell software. We don't sell licenses. We don't drop a tool in your lap and walk away. We <strong>build the operating system of your company</strong> — the agents, the workflows, the dashboards, the integrations — and then we run it with you while your team learns to run it without us.</p>
+    <p>The end state looks like this:</p>
+    <ul>
+      <li><strong>3 salespeople</strong> (acquisitions and dispositions) on the phones, doing what humans do best.</li>
+      <li><strong>A fully agentic back-office</strong> handling CRM, follow-up, data, marketing, ads, SEO, landing pages, bookkeeping, KPIs, and deal underwriting.</li>
+      <li><strong>One operator</strong> (often the founder, sometimes a sales lead) reviewing the agent outputs daily and approving the few decisions that need a human signoff.</li>
+    </ul>
+    <p>No big team. No big office. No agency retainers. No stack of subscriptions you forgot you were paying for. Just a tight sales floor and an autonomous engine running everything behind it.</p>
+  </section>
+
+  <!-- WHAT WE AUTOMATE -->
+  <section>
+    <h2>What We Automate</h2>
+    <p>Below is the full scope of what AB Consulting will build, deploy, and maintain for <span class="placeholder">[CLIENT COMPANY NAME]</span>. Each capability is delivered as a working agent or agentic workflow — not a recommendation, not a Loom video, not a Notion doc. A real, running system.</p>
+
+    <div class="capability">
+      <h3>1. CRM &amp; Follow-Up Agent</h3>
+      <h4>What it does</h4>
+      <p>Runs the day-to-day of your CRM. Logs every lead. Sequences every follow-up. Answers inbound texts and emails in your voice. Routes hot leads to your salespeople in real time. Cleans up duplicate records. Detects when a lead has gone cold and triggers a re-engagement sequence.</p>
+      <h4>How it works</h4>
+      <p>We connect an autonomous agent to your CRM (REISift, FollowUp Boss, GoHighLevel, HubSpot, or whatever you're on) via its API. The agent is given your sales playbook, your tone, your qualification criteria, and your escalation rules. It runs continuously — not on a schedule, but reactively, the way a human SDR would, except without breaks, vacation, or off days.</p>
+      <h4>Outcome</h4>
+      <p>A typical client sees a 2–4× increase in follow-up touches per lead, a 30–50% lift in conversion to appointment, and the elimination of the "I forgot to follow up" leak that costs every operation deals every month.</p>
+    </div>
+
+    <div class="capability">
+      <h3>2. Data Pull &amp; Cleanup Agent</h3>
+      <h4>What it does</h4>
+      <p>Pulls property and owner data from your sources (PropStream, BatchLeads, county records, MLS, skip-traced lists, motivated seller pulls). Deduplicates. Normalizes addresses. Enriches with equity, mortgage, ownership tenure, and tax data. Tags leads by your custom criteria. Loads cleaned data into your CRM ready for outreach.</p>
+      <h4>How it works</h4>
+      <p>A scheduled agentic workflow runs the pulls on the cadence you set (daily, weekly, on-demand). The cleanup logic is encoded as a chain of prompts and rules — the agent doesn't just dedupe by string match, it actually reasons about whether two records are the same person.</p>
+      <h4>Outcome</h4>
+      <p>You stop paying a VA $1,500/mo to do this manually. Data quality goes up. The salespeople stop wasting dials on bad numbers and stale records.</p>
+    </div>
+
+    <div class="capability">
+      <h3>3. KPI, Reporting &amp; Operations Agent</h3>
+      <h4>What it does</h4>
+      <p>Pulls metrics from your CRM, ad accounts, phone system, and bookkeeping. Calculates the KPIs that matter (cost per lead, cost per appointment, cost per contract, gross profit per deal, marketing ROI by channel, salesperson conversion rates). Produces a daily/weekly/monthly dashboard. Flags anomalies. Writes a plain-English summary at the start of each week with what changed and why.</p>
+      <h4>How it works</h4>
+      <p>We build a lightweight data layer (often in Airtable, Supabase, or BigQuery depending on your scale) that the agent reads from and writes to. The dashboard is delivered via Looker Studio, Retool, or a custom Next.js page — whatever fits how your team works. The weekly summary lands in your inbox or Slack every Monday morning.</p>
+      <h4>Outcome</h4>
+      <p>You stop guessing. You stop asking the marketing person to "send me the numbers." You walk into every Monday knowing exactly which channels are working, which salesperson is converting, and where the bottleneck is this week.</p>
+    </div>
+
+    <div class="capability">
+      <h3>4. Bookkeeping, Accounting &amp; Admin Agent</h3>
+      <h4>What it does</h4>
+      <p>Categorizes transactions in QuickBooks or Xero. Reconciles bank and credit card feeds. Flags unusual charges. Produces month-end P&amp;L and balance sheet drafts for your CPA to review (instead of build from scratch). Handles AP — pulls invoices from email, codes them, queues them for your approval, and pays them on schedule. Tracks deal-level profitability.</p>
+      <h4>How it works</h4>
+      <p>A document-processing agent watches a designated email inbox and your bank feeds. It applies your chart of accounts and category rules. Edge cases route to you for a one-click approval. Everything else runs hands-off.</p>
+      <h4>Outcome</h4>
+      <p>You stop paying a bookkeeper $2,500/mo. Your CPA's job gets cheaper because they're reviewing clean books instead of cleaning them. You get real-time financials instead of a month-end surprise.</p>
+    </div>
+
+    <div class="capability">
+      <h3>5. Landing Page Build &amp; Maintenance Agent</h3>
+      <h4>What it does</h4>
+      <p>Builds and maintains the landing pages your ads point to. Writes copy variants for A/B testing. Updates pages with new offers, neighborhoods, or seasonal angles. Adds testimonials and trust signals as you collect them. Optimizes load speed. Handles the technical SEO basics (meta tags, schema, sitemaps).</p>
+      <h4>How it works</h4>
+      <p>We set up a managed page system (Webflow, Framer, or a custom Next.js stack) where the agent has write access to specific page templates. New page or variant requests flow through a brief — the agent drafts, you approve, the page goes live.</p>
+      <h4>Outcome</h4>
+      <p>You stop paying $3–5k for a single landing page. New campaigns can get a custom page in hours instead of weeks. You can spin up neighborhood-specific or motivation-specific pages without a project plan.</p>
+    </div>
+
+    <div class="capability">
+      <h3>6. SEO &amp; Content Agent</h3>
+      <h4>What it does</h4>
+      <p>Researches keywords your target sellers are searching. Writes SEO-optimized articles, neighborhood guides, "we buy houses in [city]" pages, and FAQ content. Builds and submits the sitemap. Monitors rankings. Writes internal links between related pages. Generates and refreshes meta descriptions.</p>
+      <h4>How it works</h4>
+      <p>A research-and-writing workflow runs weekly. New articles go through a human review step (you approve the topic and skim the draft) before publishing. Existing content gets refreshed automatically when it starts to slip in rankings.</p>
+      <h4>Outcome</h4>
+      <p>Organic search becomes a real lead channel instead of a "we should do SEO someday" item on the to-do list. You're publishing 4–8 high-quality pieces a month for the cost of the agent operator's time, not a $4k/mo agency.</p>
+    </div>
+
+    <div class="capability">
+      <h3>7. Paid Ads Agent (Facebook, Google, YouTube)</h3>
+      <h4>What it does</h4>
+      <p>Writes ad copy variants. Generates creative briefs. Spins up campaigns with proper UTM tracking. Reads ad performance daily. Pauses underperformers. Scales winners. Reallocates budget across campaigns based on cost-per-lead. Writes a weekly summary of what's working and what's not.</p>
+      <h4>How it works</h4>
+      <p>The agent has API access to your ad accounts. It does not touch budget allocation above a threshold you set without approval — it proposes, you approve, it executes. Below the threshold, it operates autonomously. We start conservatively and loosen the leash as trust is established.</p>
+      <h4>Outcome</h4>
+      <p>You stop paying a media buyer or agency $5–15k/mo plus ad spend. You get faster creative iteration, more honest reporting (no "we need more time" excuses), and budgets that genuinely follow performance.</p>
+    </div>
+
+    <div class="capability">
+      <h3>8. Deal Underwriting &amp; Prep Agent</h3>
+      <h4>What it does</h4>
+      <p>Pulls comps from MLS, Zillow, Redfin, and PropStream. Calculates ARV ranges. Estimates rehab from photos and property data. Models maximum allowable offer. Builds the disposition package (photos, comps, financials, neighborhood data) ready to send to your buyer list. Writes the buyer-list email or text.</p>
+      <h4>How it works</h4>
+      <p>The agent receives a property address — from the salesperson, a CRM trigger, or a workflow. Within minutes it returns a complete underwriting brief: the numbers, the comps, the rehab estimate, the recommended offer range, and the dispositions package draft.</p>
+      <h4>Outcome</h4>
+      <p>Underwriting time per deal drops from 60–120 minutes to under 5. Salespeople can run numbers live on the phone. Dispositions go out the same day a deal is locked up. You stop bleeding margin to slow analysis.</p>
+    </div>
+  </section>
+
+  <!-- WHAT STAYS HUMAN -->
+  <section>
+    <h2>What Stays Human</h2>
+    <p>Three things stay human in this model. We are not trying to replace the third.</p>
+    <ol>
+      <li><strong>Sales conversations.</strong> Acquisitions and dispositions calls. Negotiation. Objection handling. Building trust with a seller who's about to make one of the biggest financial decisions of their life. AI is not yet good enough at this and, frankly, sellers don't want it to be.</li>
+      <li><strong>Final approvals on edge cases.</strong> Large ad budget shifts. Unusual financial transactions. New market entries. A handful of moments per week where a human needs to look at the agent's recommendation and say yes or no.</li>
+      <li><strong>Strategic direction.</strong> Where to grow. What products to add. What markets to enter. What the company should look like in two years. That's the founder's job and it's not going anywhere.</li>
+    </ol>
+    <p>Everything else is a workflow.</p>
+  </section>
+
+  <!-- 90-DAY BUILD -->
+  <section>
+    <h2>The 90-Day Build</h2>
+    <p>We move fast on purpose. Long discovery phases are how consulting projects die. The first 90 days are structured as follows.</p>
+
+    <h3>Phase 1 — Days 1–14: Foundation &amp; Quick Wins</h3>
+    <ul>
+      <li>Onboarding intensive: we map your current operations, tools, and workflows.</li>
+      <li>Standing up the data layer and shared infrastructure.</li>
+      <li>Deploying the <strong>CRM &amp; Follow-Up Agent</strong> and <strong>Data Pull &amp; Cleanup Agent</strong> first — these create immediate, visible wins and pay for the engagement on their own.</li>
+      <li>Setting up the weekly KPI report so you can see results from day one.</li>
+    </ul>
+    <p><strong>Milestone:</strong> Within 14 days, your salespeople have cleaner data, faster follow-up, and you have a Monday-morning report you didn't have before.</p>
+
+    <h3>Phase 2 — Days 15–45: The Marketing &amp; Ops Stack</h3>
+    <ul>
+      <li>Deploying the <strong>Paid Ads Agent</strong>, <strong>Landing Page Agent</strong>, and <strong>SEO &amp; Content Agent</strong>.</li>
+      <li>Standing up the <strong>KPI &amp; Operations Agent</strong> dashboard.</li>
+      <li>Migrating existing campaigns onto the new system.</li>
+      <li>Training your operator (typically the founder or a sales lead) on the daily review rhythm.</li>
+    </ul>
+    <p><strong>Milestone:</strong> By day 45, your ads, landing pages, and SEO are running on agents. The marketing manager / agency / ad buyer can be transitioned out (we'll help with the transition plan and conversations).</p>
+
+    <h3>Phase 3 — Days 46–90: Underwriting, Books &amp; Handover</h3>
+    <ul>
+      <li>Deploying the <strong>Deal Underwriting Agent</strong> and <strong>Bookkeeping &amp; Admin Agent</strong>.</li>
+      <li>Closing the loop on deal-level profitability tracking.</li>
+      <li>Final transition of any remaining roles being eliminated.</li>
+      <li>Operator certification: your in-house operator can run the system without us.</li>
+    </ul>
+    <p><strong>Milestone:</strong> By day 90, the full agentic stack is live, your headcount transition is complete, and you're operating at the new margin.</p>
+
+    <h3>Phase 4 — Day 91 onward: Optimization &amp; Maintenance</h3>
+    <p>After the build, we shift into ongoing optimization. New agents get added as your business grows. Existing agents get tuned. We monitor, we improve, we add capabilities. You focus on sales and strategy.</p>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section>
+    <h2>What You Get (Deliverables)</h2>
+    <p>By the end of the 90-day build, <span class="placeholder">[CLIENT COMPANY NAME]</span> will have:</p>
+    <ul>
+      <li>8 production agents running across CRM, data, KPIs, bookkeeping, landing pages, SEO, paid ads, and underwriting</li>
+      <li>A unified data layer with deal-level and channel-level profitability tracking</li>
+      <li>A live KPI dashboard, refreshed continuously</li>
+      <li>A weekly written summary delivered to the founder every Monday</li>
+      <li>A managed landing page system with unlimited variants</li>
+      <li>Documented standard operating procedures for the operator</li>
+      <li>Operator training and certification</li>
+      <li>A detailed transition plan for any roles being eliminated, including communication scripts and timelines</li>
+      <li>24/7 monitoring with on-call escalation if any agent breaks</li>
+      <li>Monthly strategy review with AB Consulting leadership</li>
+    </ul>
+  </section>
+
+  <!-- INVESTMENT -->
+  <section>
+    <h2>Investment</h2>
+    <p>AB Consulting works on a monthly retainer with a 12-month minimum commitment. There is no setup fee — the build is included in the retainer.</p>
+    <p>We offer three tiers, sized to the operation. Most real estate companies sit in <strong>Growth</strong>.</p>
+
+    <div class="tier">
+      <p class="tier-name">Foundation</p>
+      <p class="tier-price">$3,750 / month</p>
+      <p class="tier-best">Best for: Solo operators or 2–3 person teams doing under $1.5M annual revenue.</p>
+      <p>Includes the CRM &amp; Follow-Up Agent, Data Pull &amp; Cleanup Agent, Bookkeeping Agent, and KPI Dashboard. Quarterly strategy review.</p>
+    </div>
+
+    <div class="tier featured">
+      <p class="tier-name">Growth</p>
+      <p class="tier-price">$7,500 / month</p>
+      <p class="tier-best">Best for: Established operations doing $1.5M–$6M in annual revenue with a team of 5–12.</p>
+      <p>Includes everything in Foundation, plus the Landing Page Agent, SEO &amp; Content Agent, Paid Ads Agent, and Deal Underwriting Agent. Monthly strategy review. Dedicated operator support.</p>
+    </div>
+
+    <div class="tier">
+      <p class="tier-name">Full Stack</p>
+      <p class="tier-price">$12,500 / month</p>
+      <p class="tier-best">Best for: Operations doing $6M+ or running multiple markets.</p>
+      <p>Includes everything in Growth, plus multi-market support, custom agent development, weekly strategy review, priority on-call response, and a dedicated AB Consulting operator embedded with your team.</p>
+    </div>
+
+    <h3>Add-Ons (any tier)</h3>
+    <ul>
+      <li><strong>Additional market expansion:</strong> $1,250/mo per additional metro</li>
+      <li><strong>Custom agent (one-off scope):</strong> quoted per project, typically $2,500–$10,000</li>
+      <li><strong>Done-for-you operator</strong> (we run the daily reviews instead of your in-house person): $2,000/mo</li>
+    </ul>
+
+    <h3>Terms</h3>
+    <ul>
+      <li>12-month minimum commitment</li>
+      <li>Billed monthly, in advance, on the 1st</li>
+      <li>30-day written notice to terminate after the initial 12 months</li>
+      <li>All software, API, and infrastructure costs are passed through at cost (typically $400–$1,200/mo depending on volume)</li>
+      <li>No long-form ad spend management contracts — your ad budget stays in your accounts, in your name</li>
+    </ul>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section>
+    <h2>Expected Outcomes</h2>
+    <p>We're careful about promises in writing because every business is different. That said, here is what we've seen across comparable real estate operations after the 90-day build.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Before AB Consulting</th>
+          <th>After 90 Days</th>
+          <th>After 12 Months</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Headcount (non-sales)</td><td>7–10</td><td>1–2</td><td>0–1</td></tr>
+        <tr><td>Monthly fixed payroll</td><td>$50k–$80k</td><td>$10k–$20k</td><td>$5k–$15k</td></tr>
+        <tr><td>Net margin</td><td>15–25%</td><td>30–40%</td><td>40–55%</td></tr>
+        <tr><td>Lead-to-appointment rate</td><td>baseline</td><td>+30–50%</td><td>+50–80%</td></tr>
+        <tr><td>Deal underwriting time</td><td>60–120 min</td><td>&lt;10 min</td><td>&lt;5 min</td></tr>
+        <tr><td>Hours/week founder spends in ops</td><td>30–50</td><td>10–15</td><td>5–10</td></tr>
+        <tr><td>Monday-morning visibility</td><td>partial</td><td>full</td><td>full</td></tr>
+      </tbody>
+    </table>
+    <p>The single most important number on this table, in our view, is the last one: founder hours. The point of this engagement is not just better margins. It's a business you can step out of, scale, or sell.</p>
+  </section>
+
+  <!-- WHY AB -->
+  <section>
+    <h2>Why AB Consulting</h2>
+    <ul>
+      <li><strong>We do this for a living.</strong> AI-first operating systems are the entire firm. We are not a generalist consultancy with an AI practice tacked on.</li>
+      <li><strong>We don't sell tools.</strong> We build the system end-to-end and run it with you. There is no handoff to "implementation partners."</li>
+      <li><strong>Faith-based filter.</strong> AB Consulting does not work with conventional lenders, mortgage brokers, BNPL operations, or interest-based finance verticals. Real estate operations that don't intersect with riba-based products are squarely in our wheelhouse.</li>
+      <li><strong>We move fast.</strong> Most of our peers take 6 months to scope. We're live in 14 days.</li>
+      <li><strong>We measure ourselves on your P&amp;L, not our hours.</strong> The retainer is fixed. The faster we deliver, the better both sides do.</li>
+    </ul>
+  </section>
+
+  <!-- RISKS -->
+  <section>
+    <h2>Risks &amp; Mitigations</h2>
+    <p>We believe in stating risks plainly. Here are the ones worth flagging.</p>
+
+    <div class="risk">
+      <span class="risk-label">Risk</span>
+      <p style="margin:0">Agent makes a mistake on a high-stakes decision (e.g., misclassifies a transaction, overspends on an ad, sends the wrong message to a seller).</p>
+    </div>
+    <div class="risk risk-mitigation">
+      <span class="risk-label">Mitigation</span>
+      <p style="margin:0">Every high-stakes action is gated by an approval threshold. Agents propose, humans approve, then agents execute. Thresholds tighten or loosen as trust is built.</p>
+    </div>
+
+    <div class="risk">
+      <span class="risk-label">Risk</span>
+      <p style="margin:0">Team morale takes a hit during the headcount transition.</p>
+    </div>
+    <div class="risk risk-mitigation">
+      <span class="risk-label">Mitigation</span>
+      <p style="margin:0">We help you plan the transition with dignity — severance norms, communication scripts, timelines, and reference letters. The salespeople you keep generally welcome the change because their tools get sharper.</p>
+    </div>
+
+    <div class="risk">
+      <span class="risk-label">Risk</span>
+      <p style="margin:0">A platform we depend on (a CRM, an ad network, an LLM provider) changes its API or pricing.</p>
+    </div>
+    <div class="risk risk-mitigation">
+      <span class="risk-label">Mitigation</span>
+      <p style="margin:0">Our agents are built on a tool-agnostic abstraction layer. When a platform shifts, we swap. This is part of what the retainer pays for.</p>
+    </div>
+
+    <div class="risk">
+      <span class="risk-label">Risk</span>
+      <p style="margin:0">The build doesn't deliver the promised margin improvement.</p>
+    </div>
+    <div class="risk risk-mitigation">
+      <span class="risk-label">Mitigation</span>
+      <p style="margin:0">We share monthly performance reviews against the baseline metrics we capture in week one. If at any point after month 6 the system has not delivered measurable margin improvement, we will continue working without additional cost until it does.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <p class="faq-q">Do we have to fire people?</p>
+      <p class="faq-a">No. Many clients redeploy operations staff into expanded sales roles or new initiatives. We help you plan whichever path fits your culture. That said, the math of this engagement assumes the back-office headcount is meaningfully reduced — if you're not willing to do that, the ROI doesn't materialize and we're not the right firm.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">What if our CRM / ad platform / bookkeeping software isn't on the list above?</p>
+      <p class="faq-a">We work with whatever you're on. The examples are common ones, not the only ones. We'll confirm compatibility during onboarding.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">Do we own the agents and workflows after the engagement?</p>
+      <p class="faq-a">Yes. Everything we build is yours. If you ever leave us, we provide a full export of the agent definitions, prompts, workflows, and documentation. You can run them yourself or hand them to a successor firm.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">How much do we have to learn?</p>
+      <p class="faq-a">Less than you'd think. The operator role is roughly 30 minutes a day of reviewing approvals and scanning the dashboard. We train the operator during the build.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">What does the founder need to do during the 90-day build?</p>
+      <p class="faq-a">About 2 hours a week. A weekly call with us, plus a daily 10-minute review of approvals during the first 30 days. After that, less.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">What if we only want some of the agents, not all of them?</p>
+      <p class="faq-a">The Foundation tier is exactly that. You can also start at Foundation and add capabilities as you go.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">How is this different from hiring a fractional COO or an agency?</p>
+      <p class="faq-a">A fractional COO costs $8–15k/mo and tells you what to do. An agency costs $5–10k/mo and handles one function. At $7,500/mo for Growth, we cost less than a fractional COO and replace the entire back-office, not just the advice.</p>
+    </div>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section>
+    <h2>Next Steps</h2>
+    <p>If this proposal resonates, the path forward is short.</p>
+    <ol class="next-steps-list">
+      <li><strong>30-minute alignment call</strong> to walk through the proposal, answer questions, and confirm fit.</li>
+      <li><strong>Operations review</strong> (a 90-minute working session where we map your current stack and confirm scope).</li>
+      <li><strong>Engagement letter signed</strong> and onboarding kickoff scheduled.</li>
+      <li><strong>Day 1: build begins.</strong></li>
+    </ol>
+    <p>To schedule the alignment call, reply to the email this proposal arrived in, or contact us directly at the details below.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <h3>Contact</h3>
+    <p style="margin-bottom: 6px"><strong>AB Consulting</strong></p>
+    <div class="contact-grid">
+      <div class="label">Name</div><div><span class="placeholder">[NAME]</span></div>
+      <div class="label">Email</div><div><span class="placeholder">[EMAIL]</span></div>
+      <div class="label">Phone</div><div><span class="placeholder">[PHONE]</span></div>
+      <div class="label">Website</div><div><span class="placeholder">[WEBSITE]</span></div>
+    </div>
+  </section>
+
+  <p class="footer">This proposal is confidential and intended solely for <span class="placeholder">[CLIENT COMPANY NAME]</span>. Do not distribute without written consent.</p>
+
+</main>
+</body>
+</html>
